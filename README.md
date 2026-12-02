@@ -14,9 +14,7 @@
 <img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-0969da?style=flat-square">
 </p>
 
-<p>⭐ Star it · <a href="https://www.skool.com/erictech">Join the community →</a></p>
-
-<p>🎤 DevFest Vancouver 2026 talk: <a href="slides/Gemini%20Live%20Agents.pdf"><strong>Gemini Live Agents slides (PDF)</strong></a> · <a href="slides/">deck folder</a></p>
+<p>⭐ Star it</p>
 
 <p><a href="#install">Install</a> · <a href="#how-it-works">How it works</a> · <a href="#second-brain">Second brain</a> · <a href="#models">Models</a> · <a href="#safety">Safety</a></p>
 
@@ -27,19 +25,19 @@
 macOS and Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EricTechPro/jarvis/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/HITESHDAS-01/jarvis_pc/main/get.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-curl.exe -fsSL https://raw.githubusercontent.com/EricTechPro/jarvis/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+curl.exe -fsSL https://raw.githubusercontent.com/HITESHDAS-01/jarvis_pc/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 ```
 
 Build from source instead:
 
 ```bash
-git clone https://github.com/EricTechPro/jarvis.git
+git clone https://github.com/HITESHDAS-01/jarvis_pc.git
 cd jarvis/showcase/tauri
 (cd sidecar && npm ci && npm test)
 ./build.sh
@@ -137,10 +135,9 @@ Risky things start off. Defaults:
 
 - Based on [Roamies](https://github.com/KenKaiii/Roamies) by Ken Kai
 - Agent: Ken Kai's [gg-framework](https://github.com/KenKaiii/gg-framework)
-- Modified by Eric Tech, 2026-11-22: renamed, second brain, updater off
 - License: [AGPL-3.0](LICENSE). Share source if you ship changes
 - Other licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-<sub>Art by Ken Kai. Not affiliated with Marvel, Disney or Valve. [Takedown request](https://github.com/EricTechPro/jarvis/issues)</sub>
+<sub>Art by Ken Kai. Not affiliated with Marvel, Disney or Valve. [Takedown request](https://github.com/HITESHDAS-01/jarvis_pc/issues)</sub>
 
-<p align="center"><sub>Made by Eric Tech</sub></p>
+<p align="center"><sub>Made by YOUR_NAME</sub></p>

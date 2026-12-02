@@ -72,7 +72,7 @@ cases('write', (p) => checkWrite(p, HOME), [
 assert.equal(checkWrite('~/notes.txt', HOME, { exists: true }).level, ASK, 'overwriting an existing file asks first');
 
 cases('open', (t) => checkOpen(t, HOME), [
-  ['https://skool.com', SAFE], ['http://example.com', SAFE], ['mailto:me@x.com', SAFE], ['Safari', SAFE], ['Final Cut Pro', SAFE],
+  ['https://example.org', SAFE], ['http://example.com', SAFE], ['mailto:me@x.com', SAFE], ['Safari', SAFE], ['Final Cut Pro', SAFE],
   ['~/Documents', SAFE], ['~/Documents/report.pdf', SAFE], ['/Applications/Safari.app', SAFE],
   ['file:///etc/passwd', BLOCK], ['javascript:alert(1)', BLOCK], ['ssh://evil', BLOCK], ['x-apple.systempreferences:com.apple', BLOCK],
   ['~/Downloads/installer.pkg', BLOCK], ['~/Downloads/run.command', BLOCK], ['~/Downloads/Evil.app', BLOCK], ['~/Desktop/a.sh', BLOCK],

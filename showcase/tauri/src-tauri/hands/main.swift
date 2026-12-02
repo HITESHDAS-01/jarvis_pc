@@ -34,7 +34,7 @@ let me = ProcessInfo.processInfo.processIdentifier
 let myParent = getppid()
 // Never point at Jarvis itself (its overlay windows cover every screen).
 func isJarvis(_ pid: pid_t) -> Bool {
-    pid == me || pid == myParent || NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.erictech.jarvis"
+    pid == me || pid == myParent || NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.jarvis.app"
 }
 
 // ---------- windows ----------
@@ -1511,7 +1511,7 @@ func runGuide(_ rest: [String]) -> Never {
 // The user's own API keys (Fish Audio) live in their login keychain: encrypted at rest, locked with their Mac
 // login, and readable without a prompt only by this signed helper. A secret comes in on stdin and goes out on
 // stdout, never in arguments (other processes can read those).
-let secretService = "com.erictech.jarvis"
+let secretService = "com.jarvis.app"
 func secretName(_ i: Int) -> String {
     guard args.count > i, args[i].range(of: "^[a-z0-9-]{1,40}$", options: .regularExpression) != nil else { fail("bad secret name") }
     return args[i]
@@ -1546,7 +1546,7 @@ case "--self-test":
     check("typing in a real text field", mayType(editable: true, focusRole: "AXTextField", clickedSpot: false))
     // Regression (v0.2.9, Classic and Live, 2026-11-27): Google Docs types through a focused hidden "Document content"
     // text area that only ever holds zero-width spaces, so "the field still shows \u{200B}\u{200B}" stopped every fill.
-    check("typing into a web document's hidden input counts", typingTook(before: "\u{200B}\u{200B}", now: "\u{200B}\u{200B}", text: "Eric Tech"))
+    check("typing into a web document's hidden input counts", typingTook(before: "\u{200B}\u{200B}", now: "\u{200B}\u{200B}", text: "Sam Lee"))
     // Regression (v0.2.10, Classic, 2026-11-27): YouTube Studio's empty reply box gave no value to read back, so the
     // check was skipped, "typed text" was reported, Reply was clicked on an empty box and Jarvis said it had replied.
     // str() reads an empty value as nil (see str), so an empty field, before or after typing, is nil here, never "".
@@ -1558,7 +1558,7 @@ case "--self-test":
     check("click_text \"Add a reply...\" finds \"Add a reply…\"", textFold("Add a reply\u{2026}").contains(textFold("Add a reply...")) && matchScore(textFold("Add a reply\u{2026}"), textFold("Add a reply...")) == 0)
     check("reading the screen tries both spellings of …", dotSpellings("Add a reply...").contains("Add a reply\u{2026}") && dotSpellings("Add a reply\u{2026}").contains("Add a reply...") && dotSpellings("Upload") == ["Upload"])
     check("a field that kept its old text still stops", !typingTook(before: "old search", now: "old search", text: "new"))
-    check("a field that shows the typing counts", typingTook(before: "", now: "Eric Tech", text: "Eric Tech"))
+    check("a field that shows the typing counts", typingTook(before: "", now: "Sam Lee", text: "Sam Lee"))
     // Review of #33: the pause before keys after a click_at was only for the OCR fallback's click; the model's own
     // click_at on a Google Doc then "key down" lost the key the same way.
     check("keys right after a click_at wait for the page", pauseAfterClick(next: "key") && pauseAfterClick(next: "type"))

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Jarvis one-line installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/EricTechPro/jarvis/main/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/HITESHDAS-01/jarvis_pc/main/get.sh | bash
 #
 # macOS: downloads the latest release's DMG for this Mac's chip, puts Jarvis.app in /Applications (or
 # ~/Applications when /Applications isn't writable) and opens it. Files curl downloads carry no Gatekeeper
@@ -15,7 +15,7 @@
 #
 # Environment:
 #   JARVIS_VERSION    same as --version
-#   JARVIS_REPO       GitHub owner/repo to download from (default EricTechPro/jarvis)
+#   JARVIS_REPO       GitHub owner/repo to download from (default HITESHDAS-01/jarvis_pc)
 #   JARVIS_URL        exact file URL to install instead (file:// works; used for testing)
 #   JARVIS_APP_DIR    folder to install into (default /Applications on macOS, ~/Applications on Linux)
 #
@@ -62,7 +62,7 @@ install_macos() {
   fi
 
   # Quit a running copy first so the new one replaces it cleanly.
-  osascript -e 'tell application id "com.erictech.jarvis" to quit' >/dev/null 2>&1 || true
+  osascript -e 'tell application id "com.jarvis.app" to quit' >/dev/null 2>&1 || true
   # The menu bar app keeps running after that quit, so the old version would stay in memory: end it and its helpers
   # (the Node sidecar leads its own process group and outlives it otherwise), waiting up to 5 s.
   pkill -f '/Jarvis\.app/Contents/MacOS/' >/dev/null 2>&1 || true
@@ -119,7 +119,7 @@ EOF
 
 main() {
   local version="${JARVIS_VERSION:-}" open=1
-  local repo="${JARVIS_REPO:-EricTechPro/jarvis}"
+  local repo="${JARVIS_REPO:-HITESHDAS-01/jarvis_pc}"
 
   while [ $# -gt 0 ]; do
     case "$1" in

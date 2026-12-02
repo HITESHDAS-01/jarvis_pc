@@ -176,7 +176,7 @@ else {
 // ---------- CP-6 open: unsafe targets refused before anything opens ----------
 {
   await assert.rejects(tool('open').execute({ target: 'javascript:alert(1)' }, ctx), /Blocked for safety/, 'CP-6 open refuses a script link');
-  assert.equal(checkOpen('https://skool.com', os.homedir()).level, 'safe', 'CP-6 a web link is safe to open');
+  assert.equal(checkOpen('https://example.org', os.homedir()).level, 'safe', 'CP-6 a web link is safe to open');
 }
 
 // ---------- CP-8 Subagents: send_agent and the operator type, with a fake fork ----------
