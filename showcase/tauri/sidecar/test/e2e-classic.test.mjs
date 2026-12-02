@@ -364,7 +364,7 @@ if (OPEN_OK) await cp('CP-6 open URL/tab: links and bare addresses open, unsafe 
   assert.ok(o.some((l) => l.endsWith('https://youtube.com/studio')), `opened: ${o}`);
   assert.ok(o.some((l) => l.endsWith('https://example.com/docs')));
   assert.ok(!o.some((l) => /passwd|javascript/.test(l)), 'blocked targets never reached the browser');
-  if (HANDS_OK) assert.ok(o.some((l) => /https:\/\/skool\.com/.test(l)), `typed address opened as a link: ${o}`);
+  if (HANDS_OK) assert.ok(o.some((l) => /https:\/\/example\.org/.test(l)), `typed address opened as a link: ${o}`);
 }); else console.log('e2e-classic: open skipped on Windows (no fake Start-Process)');
 
 // 4. Drawing: a flow diagram and a mind-map-style list card go to the overlay as draw segments with their marks.

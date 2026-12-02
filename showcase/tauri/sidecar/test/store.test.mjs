@@ -86,7 +86,7 @@ assert.equal(S.parseDue('2026-10-30'), new Date('2026-10-30T10:00').getTime());
 assert.equal(S.parseDue('nonsense'), undefined);
 assert.equal(S.parseDue(undefined), null);
 const past = await S.addCommitment('Record the agent race video', Date.now() - 60e3);
-const future = await S.addCommitment('Post the Skool announcement', Date.now() + 86400e3);
+const future = await S.addCommitment('Post the community announcement', Date.now() + 86400e3);
 const nodate = await S.addCommitment('Cut three Shorts');
 let due = await S.takeDueReminders();
 assert.deepEqual(due.map((c) => c.id), [past.id], 'only the overdue one fires');
